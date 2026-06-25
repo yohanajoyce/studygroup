@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyGroup — Learner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-fab-screens="0,1">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo">
+    <img src="assets/images/logo.png" class="logo-img" alt="StudyGroup" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+    <span style="display:none;">Study<em>Group</em></span>
+  </div>
+  <div class="topbar-right">
+    <span class="role-tag learner"><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg> Learner</span>
+    <button class="notif-btn"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg><div class="notif-dot"></div></button>
+    <button class="avatar-sm" data-user-initials>--</button>
+    <button class="logout-btn" onclick="sgLogout()">Keluar</button>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="bnav-item active" data-screen="0" onclick="goScreen(0)">
+    <span class="bnav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></span>
+    <span class="bnav-label">Beranda</span>
+    <div class="bnav-active-bar"></div>
+  </button>
+  <button class="bnav-item" data-screen="1" onclick="goScreen(1)">
+    <span class="bnav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
+    <span class="bnav-label">Study Group</span>
+    <div class="bnav-active-bar"></div>
+  </button>
+  <button class="bnav-item" data-screen="2" onclick="goScreen(2)">
+    <span class="bnav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span>
+    <span class="bnav-label">Cari Tutor</span>
+    <div class="bnav-active-bar"></div>
+  </button>
+  <button class="bnav-item" data-screen="5" onclick="goScreen(5)">
+    <span class="bnav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></span>
+    <span class="bnav-label">Dashboard</span>
+    <div class="bnav-active-bar"></div>
+  </button>
+</nav>
+
+<!-- FAB -->
+<button class="create-sg-fab" id="fabBtn" onclick="goScreen(1)" title="Cari Study Group">＋</button>
+
+<!-- SCREEN 0: BERANDA -->
+<div class="screen active" id="sc0">
+  <div class="hero-grad">
+    <div class="hero-greeting">Selamat datang kembali <svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4a2 2 0 0 1 2 2v8a6 6 0 0 1-6 6H9a5 5 0 0 1-5-5V8"></path><path d="M14 11V5a2 2 0 1 0-4 0v9"></path></svg></div>
+    <div class="hero-name">Halo, <span data-user-name>Learner</span>!</div>
+    <div class="hero-sub">Mau belajar apa hari ini? Cari study group atau tutor terbaik untuk kamu.</div>
+    <div class="hero-search">
+      <input class="hero-search-input" placeholder="Cari mata kuliah, study group…" id="heroSearch">
+      <button class="hero-search-btn" onclick="goScreen(2)"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+    </div>
+  </div>
+
+  <div class="quick-stats">
+    <div class="qstat"><div class="qstat-val">500+</div><div class="qstat-lbl">Tutor Aktif</div></div>
+    <div class="qstat"><div class="qstat-val">120+</div><div class="qstat-lbl">Study Group</div></div>
+    <div class="qstat"><div class="qstat-val">4.8★</div><div class="qstat-lbl">Rata-rata Rating</div></div>
+  </div>
+
+  <div class="sec-hdr" style="padding: 0 20px;">
+    <div class="sec-title">Study Group Untukmu</div>
+    <div class="sec-link" onclick="goScreen(1)">Lihat Semua →</div>
+  </div>
+  <div class="hscroll" id="homeGroupMiniWrap" style="margin-bottom: 20px;">
+    <!-- Diisi otomatis oleh learner.js dari data study group tersimpan -->
+  </div>
+
+  <div class="sec-hdr" style="padding: 0 20px;">
+    <div class="sec-title">Tutor Populer</div>
+    <div class="sec-link" onclick="goScreen(2)">Lihat Semua →</div>
+  </div>
+  <div style="padding: 0 20px 20px; display: flex; flex-direction: column; gap: 10px;">
+    <div class="tutor-mini">
+      <div class="av av-md av-blue">GS</div>
+      <div class="tutor-mini-info">
+        <div class="tutor-mini-name">Gojo Satoru</div>
+        <div class="tutor-mini-sub">Statistika · Kalkulus</div>
+        <div class="tutor-mini-meta">
+          <span class="badge badge-success">✓ Terverifikasi</span>
+          <span style="font-size:11px;color:#F59E0B;">★ 4.9</span>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="showTutorProfile('gojo')">Lihat</button>
+    </div>
+    <div class="tutor-mini">
+      <div class="av av-md av-purple">RZ</div>
+      <div class="tutor-mini-info">
+        <div class="tutor-mini-name">Roronoa Zoro</div>
+        <div class="tutor-mini-sub">Riset Operasi · Statistika</div>
+        <div class="tutor-mini-meta">
+          <span class="badge badge-success">✓ Terverifikasi</span>
+          <span style="font-size:11px;color:#F59E0B;">★ 4.8</span>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="showTutorProfile('zoro')">Lihat</button>
+    </div>
+  </div>
+
+  <div class="perf-section">
+    <div class="perf-header">
+      <div>
+        <div class="perf-title">Rekap Performa Belajarmu</div>
+        <div class="perf-sub">Progres belajarmu di StudyGroup sejauh ini</div>
+      </div>
+      <div class="perf-period-tag">30 Hari Terakhir</div>
+    </div>
+
+    <div class="perf-grid">
+      <div class="perf-card">
+        <div class="perf-card-icon blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></div>
+        <div class="perf-card-val" id="perfTotalSessions">7</div>
+        <div class="perf-card-lbl">Sesi Selesai</div>
+        <div class="perf-card-trend">↑ 2 sesi bulan ini</div>
+      </div>
+      <div class="perf-card">
+        <div class="perf-card-icon green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+        <div class="perf-card-val" id="perfStudyHours">8.5</div>
+        <div class="perf-card-lbl">Jam Belajar</div>
+        <div class="perf-card-trend">↑ Rata-rata 1.2 jam/sesi</div>
+      </div>
+      <div class="perf-card">
+        <div class="perf-card-icon pink"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></div>
+        <div class="perf-card-val" id="perfSubjectsCount">3</div>
+        <div class="perf-card-lbl">Mata Kuliah Dipelajari</div>
+        <div class="perf-card-trend">Statistika, Kalkulus, +1</div>
+      </div>
+      <div class="perf-card">
+        <div class="perf-card-icon warn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
+        <div class="perf-card-val" id="perfStreak">5 Hari</div>
+        <div class="perf-card-lbl">Konsistensi Belajar</div>
+        <div class="perf-card-trend">Pertahankan terus!</div>
+      </div>
+    </div>
+
+    <div class="perf-subjects">
+      <div class="perf-subjects-title">Penguasaan per Mata Kuliah</div>
+      <div class="perf-subject-row">
+        <div class="perf-subject-name">Statistika</div>
+        <div class="perf-subject-bar-wrap"><div class="perf-subject-bar" style="width:78%; background:var(--primary);"></div></div>
+        <div class="perf-subject-pct">78%</div>
+      </div>
+      <div class="perf-subject-row">
+        <div class="perf-subject-name">Kalkulus</div>
+        <div class="perf-subject-bar-wrap"><div class="perf-subject-bar" style="width:62%; background:var(--tutor);"></div></div>
+        <div class="perf-subject-pct">62%</div>
+      </div>
+      <div class="perf-subject-row">
+        <div class="perf-subject-name">Fisika Dasar</div>
+        <div class="perf-subject-bar-wrap"><div class="perf-subject-bar" style="width:41%; background:var(--accent);"></div></div>
+        <div class="perf-subject-pct">41%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 1: STUDY GROUPS -->
+<div class="screen" id="sc1">
+  <div class="sg-search-bar">
+    <div class="sg-search-wrap">
+      <span class="sg-search-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
+      <input class="sg-search-input" placeholder="Cari mata kuliah, topik, atau tutor…">
+    </div>
+    <div class="chip-row" style="margin-top:10px;">
+      <div class="chip active">Semua</div>
+      <div class="chip">Matematika</div>
+      <div class="chip">Statistika</div>
+      <div class="chip">Pemrograman</div>
+      <div class="chip">Ekonomi</div>
+      <div class="chip">Fisika</div>
+      <div class="chip">Akuntansi</div>
+    </div>
+  </div>
+
+  <div id="fullGroupListWrap" style="padding: 16px 20px 80px;">
+    <!-- Diisi otomatis oleh learner.js dari data study group tersimpan -->
+  </div>
+</div>
+
+<!-- SCREEN 2: CARI TUTOR -->
+<div class="screen" id="sc2">
+  <div class="sg-search-bar">
+    <div class="sg-search-wrap">
+      <span class="sg-search-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
+      <input class="sg-search-input" placeholder="Cari nama tutor atau mata kuliah…">
+    </div>
+    <div class="chip-row" style="margin-top:10px;">
+      <div class="chip active">Semua</div>
+      <div class="chip">Rating Tertinggi</div>
+      <div class="chip">Harga Termurah</div>
+      <div class="chip">Terverifikasi</div>
+      <div class="chip">Tersedia Hari Ini</div>
+    </div>
+  </div>
+
+  <div style="padding: 16px 20px 80px;">
+    <div class="tutor-card">
+      <div class="tutor-card-top">
+        <div class="av av-md av-blue">GS</div>
+        <div>
+          <div class="tutor-name">Gojo Satoru</div>
+          <div class="tutor-sub">Statistika · Matematika · Kalkulus</div>
+          <div style="margin-top:5px;display:flex;gap:5px;flex-wrap:wrap;">
+            <span class="badge badge-success">✓ Terverifikasi</span>
+            <span class="badge badge-primary">Udayana · TI</span>
+          </div>
+        </div>
+      </div>
+      <div class="tutor-meta-row">
+        <div class="meta-it"><svg class="inline-ic" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> 4.9 (38 ulasan)</div>
+        <div class="meta-it"><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg> 52 sesi</div>
+        <div class="price-lbl">Rp35.000/sesi</div>
+      </div>
+      <button class="btn-view" onclick="showTutorProfile('gojo')">Lihat Profil &amp; Booking</button>
+    </div>
+
+    <div class="tutor-card">
+      <div class="tutor-card-top">
+        <div class="av av-md av-purple">RZ</div>
+        <div>
+          <div class="tutor-name">Roronoa Zoro</div>
+          <div class="tutor-sub">Statistika · Riset Operasi</div>
+          <div style="margin-top:5px;display:flex;gap:5px;flex-wrap:wrap;">
+            <span class="badge badge-success">✓ Terverifikasi</span>
+            <span class="badge badge-tutor">Udayana · Matematika</span>
+          </div>
+        </div>
+      </div>
+      <div class="tutor-meta-row">
+        <div class="meta-it"><svg class="inline-ic" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> 4.8 (24 ulasan)</div>
+        <div class="meta-it"><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg> 31 sesi</div>
+        <div class="price-lbl">Rp25.000/sesi</div>
+      </div>
+      <button class="btn-view" onclick="showTutorProfile('zoro')">Lihat Profil &amp; Booking</button>
+    </div>
+
+    <div class="tutor-card">
+      <div class="tutor-card-top">
+        <div class="av av-md av-green">DO</div>
+        <div>
+          <div class="tutor-name">Dazai Osamu</div>
+          <div class="tutor-sub">Statistika · Pemrograman R &amp; Python</div>
+          <div style="margin-top:5px;display:flex;gap:5px;flex-wrap:wrap;">
+            <span class="badge badge-success">✓ Terverifikasi</span>
+            <span class="badge badge-accent">Udayana · Statistika</span>
+          </div>
+        </div>
+      </div>
+      <div class="tutor-meta-row">
+        <div class="meta-it"><svg class="inline-ic" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> 4.7 (19 ulasan)</div>
+        <div class="meta-it"><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg> 27 sesi</div>
+        <div class="price-lbl">Rp20.000/sesi</div>
+      </div>
+      <button class="btn-view" onclick="showTutorProfile('dazai')">Lihat Profil &amp; Booking</button>
+    </div>
+
+    <div class="tutor-card">
+      <div class="tutor-card-top">
+        <div class="av av-md av-orange">KK</div>
+        <div>
+          <div class="tutor-name">Kaneki Ken</div>
+          <div class="tutor-sub">Akuntansi · Ekonomi Mikro</div>
+          <div style="margin-top:5px;display:flex;gap:5px;flex-wrap:wrap;">
+            <span class="badge badge-success">✓ Terverifikasi</span>
+            <span class="badge badge-warn">UNUD · Ekonomi</span>
+          </div>
+        </div>
+      </div>
+      <div class="tutor-meta-row">
+        <div class="meta-it"><svg class="inline-ic" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> 4.9 (41 ulasan)</div>
+        <div class="meta-it"><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg> 63 sesi</div>
+        <div class="price-lbl">Rp30.000/sesi</div>
+      </div>
+      <button class="btn-view" onclick="showTutorProfile('kaneki')">Lihat Profil &amp; Booking</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 3: PROFIL TUTOR -->
+<div class="screen" id="sc3">
+  <div class="profile-hero-bg">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+      <button onclick="goScreen(2)" style="background:rgba(255,255,255,0.2);border:none;color:white;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;">← Kembali</button>
+    </div>
+    <div class="profile-top">
+      <div class="av av-lg" id="tutorProfileAvatar" style="background:rgba(255,255,255,0.2);color:white;font-size:24px;">GS</div>
+      <div>
+        <div class="profile-name" data-tutor-name>Gojo Satoru</div>
+        <div class="profile-uni" data-tutor-uni>Universitas Udayana · Teknik Informatika</div>
+        <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap;">
+          <span class="badge" style="background:rgba(255,255,255,0.2);color:white;">✓ Tutor Terverifikasi</span>
+          <span class="badge" style="background:rgba(16,185,129,0.3);color:#A7F3D0;"><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"></circle><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"></path></svg> Top Tutor</span>
+        </div>
+      </div>
+    </div>
+    <div class="profile-stats-bar">
+      <div class="pstat"><div class="pstat-val" data-tutor-rating>4.9</div><div class="pstat-lbl"><svg class="inline-ic" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Rating</div></div>
+      <div class="pstat"><div class="pstat-val" data-tutor-sessions>52</div><div class="pstat-lbl"><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg> Sesi</div></div>
+      <div class="pstat"><div class="pstat-val" data-tutor-reviews>38</div><div class="pstat-lbl"><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Ulasan</div></div>
+    </div>
+  </div>
+
+  <div class="profile-section">
+    <div class="profile-section-title">Mata Kuliah yang Diajarkan</div>
+    <div id="tutorSubjectsWrap"><span class="tag">Statistika</span><span class="tag">Kalkulus</span><span class="tag">Matematika Diskrit</span><span class="tag">Aljabar Linear</span><span class="tag">Probabilitas</span></div>
+  </div>
+
+  <div class="profile-section">
+    <div class="profile-section-title" data-tutor-about-title>Tentang Satoru</div>
+    <p style="font-size:13px;color:var(--g700);line-height:1.7;" data-tutor-about>Mahasiswa TI semester 7 Unud. Sudah mengajar selama 1 tahun di platform ini. Suka menjelaskan dengan analogi & contoh nyata yang dekat sama kehidupan kampus. Bisa bantu sampai UTS/UAS!</p>
+  </div>
+
+  <div class="profile-section">
+    <div class="profile-section-title">Jadwal Tersedia Minggu Ini</div>
+    <div class="sched-grid" id="tutorScheduleWrap">
+      <!-- Diisi otomatis oleh learner.js sesuai jadwal tutor -->
+    </div>
+  </div>
+
+  <div class="profile-section">
+    <div class="profile-section-title">Ulasan Learner</div>
+    <div class="review-item">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">Penjelasannya mudah banget dipahami, sabar kalau ditanya berkali-kali. Nilai statistikaku naik dari C ke B+ setelah belajar bareng Kak Satoru!</div>
+      <div class="rev-author">— Mahasiswi Semester 4 · 2 hari lalu</div>
+    </div>
+    <div class="review-item">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">Beda banget sama les privat biasa, lebih santai dan Kak Satoru paham betul kesulitan mahasiswa karena pernah ngalamin hal yang sama.</div>
+      <div class="rev-author">— Mahasiswa Semester 3 · 1 minggu lalu</div>
+    </div>
+    <div class="review-item">
+      <div class="rev-stars">★★★★☆</div>
+      <div class="rev-text">Metode ngajarnya bagus, contoh soalnya relevan sama yang keluar di ujian. Rekomen banget!</div>
+      <div class="rev-author">— Mahasiswi Semester 5 · 2 minggu lalu</div>
+    </div>
+  </div>
+
+  <div class="booking-sticky">
+    <div><div class="bprice-val" data-tutor-price>Rp35.000</div><div class="bprice-lbl">per sesi (60 menit)</div></div>
+    <button class="btn btn-primary" style="flex:1;padding:12px;font-size:13px;" onclick="renderBookingScreen(); goScreen(4)">Booking Sesi Sekarang</button>
+  </div>
+</div>
+
+<!-- SCREEN 4: BOOKING -->
+<div class="screen" id="sc4">
+  <div style="padding: 14px 20px; background: white; border-bottom: 1px solid var(--g200); display:flex;align-items:center;gap:10px;">
+    <button onclick="goScreen(3)" style="background:var(--g100);border:none;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:12px;font-family:'Plus Jakarta Sans',sans-serif;">← Kembali</button>
+    <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:15px;">Booking Sesi</div>
+  </div>
+  <div class="booking-wrap">
+    <div style="display:flex;align-items:center;gap:12px;background:white;border-radius:12px;padding:14px;border:1px solid var(--g200);">
+      <div class="av av-sm av-blue" id="bookingTutorAvatar">GS</div>
+      <div><div style="font-weight:700;font-size:14px;" data-tutor-name>Gojo Satoru</div><div style="font-size:11px;color:var(--g500);"><span data-tutor-major>Statistika</span> · <span data-tutor-price>Rp35.000</span>/sesi</div></div>
+      <span class="badge badge-success" style="margin-left:auto;">✓ Terverifikasi</span>
+    </div>
+
+    <div class="form-card">
+      <span class="form-lbl">Pilih Tanggal</span>
+      <div class="date-grid" id="bookingDateWrap">
+        <!-- Diisi otomatis oleh learner.js sesuai jadwal tutor -->
+      </div>
+    </div>
+
+    <div class="form-card">
+      <span class="form-lbl">Pilih Jam</span>
+      <div class="time-grid" id="bookingTimeWrap">
+        <!-- Diisi otomatis oleh learner.js sesuai jadwal tutor -->
+      </div>
+    </div>
+
+    <div class="form-card">
+      <span class="form-lbl">Durasi Sesi</span>
+      <div class="dur-row" id="bookingDurationWrap">
+        <!-- Diisi otomatis oleh learner.js -->
+      </div>
+    </div>
+
+    <div class="form-card">
+      <span class="form-lbl">Catatan untuk Tutor (opsional)</span>
+      <textarea placeholder="Topik yang mau dipelajari, kesulitan spesifik, dll…"></textarea>
+    </div>
+
+    <div class="form-card">
+      <span class="form-lbl">Ringkasan Pembayaran</span>
+      <div class="pay-summary">
+        <div class="pay-row"><span id="paySessionLabel">Biaya sesi (90 menit)</span><span id="paySessionValue">Rp52.500</span></div>
+        <div class="pay-row"><span>Biaya platform (10%)</span><span id="payFeeValue">Rp5.250</span></div>
+        <div class="pay-row pay-total"><span>Total</span><span id="payTotalValue">Rp57.750</span></div>
+      </div>
+      <div class="escrow-box"><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> <strong>Pembayaran Aman (Escrow)</strong> — Dana kamu ditahan platform dan baru dicairkan ke tutor setelah sesi selesai. Kamu aman!</div>
+    </div>
+
+    <button class="btn btn-primary btn-full" id="bookingConfirmBtn" onclick="showBookingSuccess()">Konfirmasi Booking →</button>
+  </div>
+</div>
+
+<!-- SCREEN 5: DASHBOARD LEARNER -->
+<div class="screen" id="sc5">
+  <div class="learn-dash-hero">
+    <div class="ldh-greet">Selamat datang kembali <svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4a2 2 0 0 1 2 2v8a6 6 0 0 1-6 6H9a5 5 0 0 1-5-5V8"></path><path d="M14 11V5a2 2 0 1 0-4 0v9"></path></svg></div>
+    <div class="ldh-name" data-user-name>Learner</div>
+  </div>
+  <div class="ldh-cards">
+    <div class="ldh-card" style="cursor:pointer;" onclick="sgScrollToSection('secStudyGroupSaya')"><div class="ldh-card-lbl">Study Group Diikuti</div><div class="ldh-card-val" id="statGroupsJoined">2</div><div class="ldh-card-sub">Aktif minggu ini</div></div>
+    <div class="ldh-card" style="cursor:pointer;" onclick="sgScrollToSection('secRiwayatSesi')"><div class="ldh-card-lbl">Sesi Selesai</div><div class="ldh-card-val">7</div><div class="ldh-card-sub">Total sesi</div></div>
+    <div class="ldh-card" style="cursor:pointer;" onclick="sgScrollToSection('secSesiMendatang')"><div class="ldh-card-lbl">Sesi Mendatang</div><div class="ldh-card-val">1</div><div class="ldh-card-sub">Besok · 13.00</div></div>
+    <div class="ldh-card"><div class="ldh-card-lbl">Total Dihemat</div><div class="ldh-card-val" id="statTotalSaved">~280K</div><div class="ldh-card-sub">vs les privat</div></div>
+  </div>
+
+  <div class="dash-sec-hdr" id="secStudyGroupSaya"><div class="dash-sec-title">Study Group Saya</div><div class="dash-sec-link" onclick="goScreen(1)">Temukan Grup →</div></div>
+  <div class="dash-sec">
+    <div id="myGroupsWrap">
+      <!-- Diisi otomatis oleh learner.js dari data study group tersimpan -->
+    </div>
+    <button class="btn btn-outline btn-full" style="margin-top:4px;" onclick="goScreen(1)">+ Gabung Study Group Baru</button>
+  </div>
+
+  <div class="dash-sec-hdr" id="secSesiMendatang"><div class="dash-sec-title">Sesi Mendatang</div></div>
+  <div class="dash-sec">
+    <div class="sess-item">
+      <div class="sess-date"><div class="sess-day">SEL</div><div class="sess-num">22</div></div>
+      <div>
+        <div class="sess-subj">Statistika Deskriptif</div>
+        <div class="sess-learner">Kak Gojo Satoru · 13.00 – 14.30</div>
+      </div>
+      <span class="badge badge-primary" style="margin-left:auto;white-space:nowrap;">Mendatang</span>
+    </div>
+  </div>
+
+  <div class="dash-sec-hdr" id="secRiwayatSesi"><div class="dash-sec-title">Riwayat Sesi</div></div>
+  <div class="dash-sec">
+    <div class="sess-item">
+      <div class="sess-date" style="background:var(--success-light);"><div class="sess-day" style="color:var(--success);">SEN</div><div class="sess-num" style="color:var(--success);">14</div></div>
+      <div>
+        <div class="sess-subj">Kalkulus Integral</div>
+        <div class="sess-learner">Kak Roronoa Zoro · 14.00 – 15.00</div>
+      </div>
+      <span class="badge badge-success" style="margin-left:auto;">Selesai</span>
+    </div>
+    <div class="sess-item">
+      <div class="sess-date" style="background:var(--success-light);"><div class="sess-day" style="color:var(--success);">RAB</div><div class="sess-num" style="color:var(--success);">9</div></div>
+      <div>
+        <div class="sess-subj">Statistika Deskriptif</div>
+        <div class="sess-learner">Kak Gojo Satoru · 19.00 – 20.30</div>
+      </div>
+      <span class="badge badge-success" style="margin-left:auto;">Selesai</span>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: JOIN CONFIRM -->
+<div class="modal-overlay modal-join" id="joinModal" onclick="closeModalOutside(event, 'joinModal')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="join-confirm-icon"><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
+    <div class="join-confirm-title" id="joinModalTitle">Gabung Study Group</div>
+    <div class="join-confirm-sub" id="joinModalSub">Kamu akan bergabung ke grup belajar ini. Pastikan jadwal kamu cocok!</div>
+    <div class="join-confirm-info">
+      <div class="join-info-row"><span class="join-info-label"><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg> Mata Kuliah</span><span class="join-info-val" id="jiCourse">—</span></div>
+      <div class="join-info-row"><span class="join-info-label"><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg> Tutor</span><span class="join-info-val" id="jiTutor">—</span></div>
+      <div class="join-info-row"><span class="join-info-label"><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg> Anggota</span><span class="join-info-val" id="jiMembers">—</span></div>
+      <div class="join-info-row"><span class="join-info-label"><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Jadwal</span><span class="join-info-val" id="jiSchedule">—</span></div>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="confirmJoin()">✓ Gabung Sekarang</button>
+    <button onclick="closeModal('joinModal')" style="width:100%;margin-top:8px;padding:12px;border-radius:10px;border:1.5px solid var(--g200);background:white;color:var(--g500);font-size:13px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">Batal</button>
+  </div>
+</div>
+
+<!-- MODAL: BOOKING SUCCESS -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-sheet" style="text-align:center;padding:32px 20px;">
+    <div style="margin-bottom:12px;color:var(--success);"><svg class="inline-ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 11.3 2 22l10.7-3.8"></path><path d="M4 3h.01M22 8h.01M15 2h.01M22 20h.01M19 13l4-1.5M11 2l1.5 4M2 12l1.5-4"></path><circle cx="14" cy="9" r="6"></circle></svg></div>
+    <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:20px;margin-bottom:8px;">Booking Berhasil!</div>
+    <div style="font-size:13px;color:var(--g500);line-height:1.7;margin-bottom:20px;">Sesi dengan Kak <span id="bookingSuccessTutorName">Gojo Satoru</span><br><span id="bookingSuccessDetail">Selasa, 22 Apr · 13.00 – 14.30 WIB</span><br>sudah terkonfirmasi. Selamat belajar!</div>
+    <div style="background:var(--success-light);border-radius:10px;padding:12px;margin-bottom:20px;">
+      <div style="font-size:12px;color:var(--success);font-weight:700;">✓ Pembayaran Rp57.750 tersimpan aman di escrow</div>
+      <div style="font-size:11px;color:var(--success);margin-top:3px;">Dana dicairkan ke tutor setelah sesi selesai</div>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="closeModal('successModal');goScreen(5)">Lihat di Dashboard →</button>
+  </div>
+</div>
+
+<!-- MODAL: JOIN SUCCESS -->
+<div class="modal-overlay" id="joinSuccessModal">
+  <div class="modal-sheet" style="text-align:center;padding:32px 20px;">
+    <div style="margin-bottom:12px;color:var(--primary);"><svg class="inline-ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9 12l2 2 4-4"></path></svg></div>
+    <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:20px;margin-bottom:8px;">Kamu Bergabung!</div>
+    <div style="font-size:13px;color:var(--g500);line-height:1.7;margin-bottom:20px;">Selamat datang di study group <strong id="joinedGroupName"></strong>. Sampai ketemu di sesi pertama!</div>
+    <button class="btn btn-primary btn-full" onclick="closeModal('joinSuccessModal');goScreen(5)">Lihat di Dashboard →</button>
+    <button onclick="closeModal('joinSuccessModal')" style="width:100%;margin-top:8px;padding:12px;border-radius:10px;border:none;background:transparent;color:var(--g500);font-size:13px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">Tetap di Halaman Ini</button>
+  </div>
+</div>
+
+<script src="assets/auth.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app-common.js"></script>
+<script src="assets/learner.js"></script>
+</body>
+</html>

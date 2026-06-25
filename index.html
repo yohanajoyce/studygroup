@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyGroup — Belajar Bareng, Lebih Mudah, Lebih Hemat</title>
+<meta name="description" content="StudyGroup menghubungkan mahasiswa yang butuh bantuan belajar dengan mahasiswa lain yang lebih paham mata kuliah tertentu. Belajar kelompok kecil atau sesi privat, santai dan terjangkau.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- TOPBAR INFO-STRIP -->
+<div class="lp-topbar">
+  <div class="lp-topbar-left" id="lpLiveClock">—</div>
+  <div class="lp-topbar-mid">
+    <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"></path><path d="M22 6l-10 7L2 6"></path><path d="M2 6h20v12H2z"></path></svg> halo@studygroup.id</span>
+    <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> Bantuan Pengguna</span>
+  </div>
+  <div class="lp-topbar-social">
+    <a href="#" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-7-6.2 7H1.3l8.1-9.3L1 2h7l4.9 6.4z"></path></svg></a>
+    <a href="#" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"></circle></svg></a>
+    <a href="#" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21h-4V9z"></path></svg></a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="lp-nav" id="lpNavbar">
+  <div class="logo">
+    <img src="assets/images/logo.png" class="logo-img" alt="StudyGroup" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+    <span style="display:none;">Study<em>Group</em></span>
+  </div>
+  <div class="lp-nav-actions">
+    <a class="lp-nav-link" href="#cara-kerja">Cara Kerja</a>
+    <a class="lp-nav-link" href="#fitur">Fitur</a>
+    <a class="lp-nav-link" href="#untuk-siapa">Untuk Siapa</a>
+    <a class="btn btn-outline btn-sm" href="login.html">Masuk</a>
+    <a class="btn btn-primary btn-sm" href="login.html">Daftar Gratis</a>
+  </div>
+</div>
+<div class="lp-nav-spacer"></div>
+
+<!-- HERO -->
+<div class="lp-hero">
+  <div class="lp-hero-badge"><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Dipercaya 500+ mahasiswa di seluruh kampus</div>
+  <h1 class="lp-hero-title">Nilai naik, kantong aman,<br><span class="hl">belajar bareng StudyGroup</span></h1>
+  <p class="lp-hero-sub">Berhenti belajar sendirian atau bayar mahal untuk les privat. Gabung tutor sesama mahasiswa yang paham betul kesulitanmu — santai, relate, dan jauh lebih hemat.</p>
+  <div class="lp-hero-ctas">
+    <a class="btn btn-primary" href="login.html">Mulai Belajar Gratis →</a>
+    <a class="btn btn-outline" href="#cara-kerja">Lihat Cara Kerjanya</a>
+  </div>
+  <div class="lp-trust-row">
+    <span><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Pembayaran aman (escrow)</span>
+    <span><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Tutor terverifikasi</span>
+    <span><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg> Mulai dari Rp15.000/sesi</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="lp-stats">
+  <div class="lp-stat"><div class="lp-stat-val">500+</div><div class="lp-stat-lbl">Tutor Aktif</div></div>
+  <div class="lp-stat"><div class="lp-stat-val">120+</div><div class="lp-stat-lbl">Study Group</div></div>
+  <div class="lp-stat"><div class="lp-stat-val">4.8★</div><div class="lp-stat-lbl">Rata-rata Rating</div></div>
+</div>
+
+<!-- MASALAH -->
+<div class="lp-section">
+  <div class="lp-eyebrow">Masalah yang sering dialami mahasiswa</div>
+  <h2 class="lp-h2">Belajar sendiri itu berat. Les privat itu mahal.</h2>
+  <p class="lp-h2-sub">Materi kuliah kadang sulit dipahami hanya dari dosen, tapi les privat profesional harganya bisa ratusan ribu per sesi. Padahal, kadang yang paling paham kesulitanmu ya teman sesama mahasiswa.</p>
+
+  <div class="lp-feature-grid">
+    <div class="lp-feature-card">
+      <div class="lp-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></div>
+      <div><div class="lp-feature-title">Materi terasa sulit sendirian</div><div class="lp-feature-desc">Penjelasan dosen kadang terlalu cepat atau terlalu formal untuk dipahami dalam sekali dengar.</div></div>
+    </div>
+    <div class="lp-feature-card">
+      <div class="lp-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+      <div><div class="lp-feature-title">Les privat terlalu mahal</div><div class="lp-feature-desc">Tarif les privat profesional sering tidak sesuai kantong mahasiswa, apalagi kalau butuh rutin.</div></div>
+    </div>
+    <div class="lp-feature-card">
+      <div class="lp-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
+      <div><div class="lp-feature-title">Sulit cari teman belajar yang cocok</div><div class="lp-feature-desc">Belum ada cara mudah menemukan teman satu kampus atau lintas kampus yang sama-sama butuh belajar mata kuliah tertentu.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CARA KERJA -->
+<div class="lp-section lp-section-tight" id="cara-kerja">
+  <div class="lp-eyebrow">Cara Kerja</div>
+  <h2 class="lp-h2">Tiga langkah, langsung belajar</h2>
+  <p class="lp-h2-sub">Tidak perlu proses yang rumit. Daftar, pilih, dan mulai belajar hari ini.</p>
+
+  <div class="lp-steps">
+    <div class="lp-step">
+      <div class="lp-step-num">1</div>
+      <div>
+        <div class="lp-step-title">Daftar &amp; pilih peranmu</div>
+        <div class="lp-step-desc">Daftar sebagai Learner kalau kamu butuh bantuan belajar, atau sebagai Tutor kalau kamu ingin mengajar dan menghasilkan uang dari keahlianmu (lewat tes seleksi singkat).</div>
+      </div>
+    </div>
+    <div class="lp-step">
+      <div class="lp-step-num">2</div>
+      <div>
+        <div class="lp-step-title">Cari tutor atau gabung study group</div>
+        <div class="lp-step-desc">Telusuri tutor sesuai mata kuliah dan rating, atau langsung gabung ke kelompok belajar kecil yang sudah berjalan.</div>
+      </div>
+    </div>
+    <div class="lp-step">
+      <div class="lp-step-num">3</div>
+      <div>
+        <div class="lp-step-title">Booking sesi &amp; belajar santai</div>
+        <div class="lp-step-desc">Pilih jadwal yang cocok, bayar dengan aman lewat sistem escrow, lalu belajar bareng sampai paham.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FITUR -->
+<div class="lp-section" id="fitur">
+  <div class="lp-eyebrow">Kenapa StudyGroup</div>
+  <h2 class="lp-h2">Dibangun untuk kebutuhan mahasiswa</h2>
+  <p class="lp-h2-sub">Bukan sekadar platform les online biasa — ini ruang belajar yang dirancang dari sudut pandang mahasiswa.</p>
+
+  <div class="lp-feature-grid">
+    <div class="lp-feature-card">
+      <div class="lp-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
+      <div><div class="lp-feature-title">Lebih mudah dipahami</div><div class="lp-feature-desc">Dijelaskan oleh sesama mahasiswa yang baru saja melewati materi yang sama — lebih relatable dan tidak menggurui.</div></div>
+    </div>
+    <div class="lp-feature-card">
+      <div class="lp-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+      <div><div class="lp-feature-title">Harga terjangkau</div><div class="lp-feature-desc">Jauh lebih hemat dibanding les privat profesional, mulai dari Rp15.000 per sesi.</div></div>
+    </div>
+    <div class="lp-feature-card">
+      <div class="lp-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
+      <div><div class="lp-feature-title">Pembayaran aman (escrow)</div><div class="lp-feature-desc">Dana ditahan platform dan baru dicairkan ke tutor setelah sesi selesai, jadi kamu tidak perlu khawatir.</div></div>
+    </div>
+    <div class="lp-feature-card">
+      <div class="lp-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
+      <div><div class="lp-feature-title">Tutor terverifikasi</div><div class="lp-feature-desc">Setiap calon tutor melewati tes seleksi sesuai mata kuliahnya sebelum bisa mulai mengajar di platform.</div></div>
+    </div>
+    <div class="lp-feature-card">
+      <div class="lp-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
+      <div><div class="lp-feature-title">Belajar kelompok kecil</div><div class="lp-feature-desc">Gabung study group sesuai mata kuliah dan jadwalmu, belajar bareng teman-teman baru yang punya tujuan sama.</div></div>
+    </div>
+    <div class="lp-feature-card">
+      <div class="lp-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+      <div><div class="lp-feature-title">Fleksibel sesuai jadwalmu</div><div class="lp-feature-desc">Pilih tanggal, jam, dan durasi sesi sendiri — cocok dengan jadwal kuliah yang padat.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- UNTUK SIAPA -->
+<div class="lp-section" id="untuk-siapa">
+  <div class="lp-eyebrow">Untuk Siapa</div>
+  <h2 class="lp-h2">Dua peran, satu tujuan: belajar lebih baik</h2>
+  <p class="lp-h2-sub">Mau dibantu belajar atau ingin berbagi ilmu sambil dapat penghasilan tambahan? StudyGroup punya tempat untukmu.</p>
+
+  <div class="lp-roles">
+    <div class="lp-role-card learner">
+      <span class="lp-role-tag">UNTUK LEARNER</span>
+      <div class="lp-role-title">Butuh bantuan belajar?</div>
+      <div class="lp-role-desc">Cari tutor sesuai mata kuliah, lihat rating dan ulasan, lalu booking sesi belajar yang fleksibel sesuai jadwalmu. Atau gabung study group yang sudah berjalan tanpa perlu booking sendiri.</div>
+      <a class="btn" href="login.html">Daftar sebagai Learner</a>
+    </div>
+    <div class="lp-role-card tutor">
+      <span class="lp-role-tag">UNTUK TUTOR</span>
+      <div class="lp-role-title">Jago di mata kuliah tertentu?</div>
+      <div class="lp-role-desc">Daftar sebagai tutor, lewati tes seleksi singkat sesuai mata kuliahmu, lalu mulai buka study group atau terima booking sesi privat. Penghasilan cair otomatis setelah sesi selesai.</div>
+      <a class="btn" href="login.html">Daftar sebagai Tutor</a>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIAL -->
+<div class="lp-section">
+  <div class="lp-eyebrow">Kata Mereka</div>
+  <h2 class="lp-h2">Dipercaya mahasiswa dari berbagai jurusan</h2>
+  <p class="lp-h2-sub">&nbsp;</p>
+
+  <div class="lp-testimonials">
+    <div class="lp-test-card">
+      <div class="lp-test-stars">★★★★★</div>
+      <div class="lp-test-text">Penjelasannya mudah banget dipahami, sabar kalau ditanya berkali-kali. Nilai statistikaku naik dari C ke B+!</div>
+      <div class="lp-test-author">
+        <div class="av av-sm av-blue">MS</div>
+        <div><div class="lp-test-name">Mahasiswi Semester 4</div><div class="lp-test-meta">Statistika · 2 hari lalu</div></div>
+      </div>
+    </div>
+    <div class="lp-test-card">
+      <div class="lp-test-stars">★★★★★</div>
+      <div class="lp-test-text">Beda banget sama les privat biasa, lebih santai dan tutornya paham betul kesulitan mahasiswa karena pernah ngalamin hal yang sama.</div>
+      <div class="lp-test-author">
+        <div class="av av-sm av-purple">MS</div>
+        <div><div class="lp-test-name">Mahasiswa Semester 3</div><div class="lp-test-meta">Kalkulus · 1 minggu lalu</div></div>
+      </div>
+    </div>
+    <div class="lp-test-card">
+      <div class="lp-test-stars">★★★★☆</div>
+      <div class="lp-test-text">Metode ngajarnya bagus, contoh soalnya relevan sama yang keluar di ujian. Harganya juga jauh lebih murah dari les privat.</div>
+      <div class="lp-test-author">
+        <div class="av av-sm av-green">MS</div>
+        <div><div class="lp-test-name">Mahasiswi Semester 5</div><div class="lp-test-meta">Akuntansi · 2 minggu lalu</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="lp-section">
+  <div class="lp-eyebrow">Pertanyaan Umum</div>
+  <h2 class="lp-h2">Masih ada yang ingin ditanyakan?</h2>
+  <p class="lp-h2-sub">&nbsp;</p>
+
+  <div class="lp-faq" id="faqWrap">
+    <div class="lp-faq-item">
+      <div class="lp-faq-q" onclick="toggleFaq(this)">Apakah platform ini gratis untuk didaftar?
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </div>
+      <div class="lp-faq-a">Ya, mendaftar sebagai Learner maupun Tutor sepenuhnya gratis. Kamu hanya membayar saat melakukan booking sesi belajar dengan tutor.</div>
+    </div>
+    <div class="lp-faq-item">
+      <div class="lp-faq-q" onclick="toggleFaq(this)">Bagaimana cara menjadi tutor di StudyGroup?
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </div>
+      <div class="lp-faq-a">Daftar sebagai Tutor, pilih mata kuliah yang ingin diajarkan, lalu kamu akan diberi tes seleksi singkat berisi 10 soal. Minimal 7 jawaban benar untuk lolos dan akun tutormu langsung aktif.</div>
+    </div>
+    <div class="lp-faq-item">
+      <div class="lp-faq-q" onclick="toggleFaq(this)">Apakah pembayaran ke tutor aman?
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </div>
+      <div class="lp-faq-a">Aman. StudyGroup menggunakan sistem escrow — dana booking ditahan oleh platform dan baru dicairkan ke tutor setelah sesi belajar selesai dilaksanakan.</div>
+    </div>
+    <div class="lp-faq-item">
+      <div class="lp-faq-q" onclick="toggleFaq(this)">Apa bedanya Study Group dengan booking sesi privat?
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </div>
+      <div class="lp-faq-a">Study Group adalah kelompok belajar kecil dengan jadwal rutin yang bisa langsung kamu ikuti. Booking sesi privat artinya kamu mengatur jadwal 1-on-1 sendiri dengan tutor pilihanmu.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<div class="lp-cta-final">
+  <div class="lp-cta-title">Siap belajar lebih mudah hari ini?</div>
+  <div class="lp-cta-sub">Gabung ratusan mahasiswa lain yang sudah belajar lebih santai dan hemat bersama StudyGroup.</div>
+  <a class="btn btn-primary" href="login.html">Daftar Gratis Sekarang →</a>
+</div>
+
+<!-- FOOTER -->
+<div class="lp-footer">
+  <div class="lp-footer-logo">StudyGroup</div>
+  <div class="lp-footer-text">Platform study group untuk mahasiswa.<br>Belajar bareng, lebih mudah, lebih hemat.</div>
+</div>
+
+<script>
+  function toggleFaq(el) {
+    const item = el.closest('.lp-faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('#faqWrap .lp-faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  /* Jam & tanggal live di topbar */
+  const LP_HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const LP_BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  function lpUpdateClock() {
+    const el = document.getElementById('lpLiveClock');
+    if (!el) return;
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const tanggal = LP_HARI[now.getDay()] + ', ' + now.getDate() + ' ' + LP_BULAN[now.getMonth()] + ' ' + now.getFullYear();
+    const jam = pad(now.getHours()) + '.' + pad(now.getMinutes()) + '.' + pad(now.getSeconds());
+    el.textContent = tanggal + ' | ' + jam;
+  }
+  lpUpdateClock();
+  setInterval(lpUpdateClock, 1000);
+
+  /* Navbar interaktif: sembunyi saat scroll ke bawah, tampil lagi saat scroll ke atas */
+  (function () {
+    const navbar = document.getElementById('lpNavbar');
+    const spacer = document.querySelector('.lp-nav-spacer');
+    if (!navbar) return;
+
+    function syncSpacerHeight() {
+      if (spacer) spacer.style.height = navbar.offsetHeight + 'px';
+    }
+    syncSpacerHeight();
+    window.addEventListener('resize', syncSpacerHeight);
+
+    let lastScrollY = window.scrollY;
+    let ticking = false;
+    const HIDE_THRESHOLD = 80; // baru mulai sembunyi setelah scroll melewati navbar+topbar
+
+    function onScroll() {
+      const currentY = window.scrollY;
+
+      if (currentY <= HIDE_THRESHOLD) {
+        // Selalu tampil di dekat paling atas halaman
+        navbar.classList.remove('lp-nav-hidden');
+      } else if (currentY > lastScrollY) {
+        // Scroll ke bawah -> sembunyikan
+        navbar.classList.add('lp-nav-hidden');
+      } else if (currentY < lastScrollY) {
+        // Scroll ke atas -> tampilkan
+        navbar.classList.remove('lp-nav-hidden');
+      }
+
+      lastScrollY = currentY;
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        requestAnimationFrame(onScroll);
+        ticking = true;
+      }
+    });
+  })();
+</script>
+</body>
+</html>

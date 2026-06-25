@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masuk — StudyGroup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="auth-page" style="position:relative;">
+  <a href="index.html" class="auth-back-link">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+    Kembali
+  </a>
+  <div class="auth-top">
+    <div class="auth-logo">
+      <img src="assets/images/logo.png" class="auth-logo-img" alt="StudyGroup" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+      <span style="display:none;">Study<em>Group</em></span>
+    </div>
+    <div class="auth-tagline">Belajar bareng, lebih mudah, lebih hemat</div>
+  </div>
+
+  <div class="auth-card-wrap">
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Masuk</button>
+      <button class="auth-tab" id="tabRegister" onclick="switchTab('register')">Daftar</button>
+    </div>
+
+    <!-- ── FORM LOGIN ── -->
+    <form class="auth-form active" id="formLogin" onsubmit="handleLogin(event)">
+      <div class="auth-alert" id="loginAlert"></div>
+
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="nama@email.com" required>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="password-wrap">
+          <input type="password" id="loginPassword" placeholder="••••••••" required>
+          <button type="button" class="password-toggle-btn" onclick="sgTogglePassword('loginPassword', this)" aria-label="Tampilkan password">
+            <svg class="pw-eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <svg class="pw-eye-off" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">Masuk</button>
+
+      <div class="auth-helper">Belum punya akun? <span class="link" onclick="switchTab('register')">Daftar di sini</span></div>
+
+      <!-- <div class="demo-hint">
+        <strong>Coba akun demo:</strong><br>
+        Learner — ariel@demo.com / demo123<br>
+        Tutor — rizky@demo.com / demo123
+      </div> -->
+    </form>
+
+    <!-- ── FORM REGISTER ── -->
+    <form class="auth-form" id="formRegister" onsubmit="handleRegister(event)">
+      <div class="auth-alert" id="registerAlert"></div>
+
+      <div class="field">
+        <label>Daftar sebagai</label>
+        <div class="role-pick">
+          <div class="role-pick-card sel" id="roleCardLearner" onclick="pickRole('learner')">
+            <div class="role-pick-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></div>
+            <div class="role-pick-label">Learner</div>
+            <div class="role-pick-sub">Belajar &amp; gabung grup</div>
+          </div>
+          <div class="role-pick-card" id="roleCardTutor" onclick="pickRole('tutor')">
+            <div class="role-pick-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></div>
+            <div class="role-pick-label">Tutor</div>
+            <div class="role-pick-sub">Mengajar &amp; buka sesi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Nama Lengkap</label>
+        <input type="text" id="regName" placeholder="Masukan Nama Anda" required>
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="regEmail" placeholder="nama@email.com" required>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="password-wrap">
+          <input type="password" id="regPassword" placeholder="Minimal 6 karakter" required minlength="6">
+          <button type="button" class="password-toggle-btn" onclick="sgTogglePassword('regPassword', this)" aria-label="Tampilkan password">
+            <svg class="pw-eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <svg class="pw-eye-off" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+          </button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Universitas</label>
+        <input type="text" id="regUniversity" placeholder="Nama Universitas">
+      </div>
+      <div class="field">
+        <label>Program Studi</label>
+        <input type="text" id="regMajor" placeholder="Program Studi Anda">
+      </div>
+
+      <div class="field" id="tutorSubjectField" style="display:none;">
+        <label>Mata Kuliah yang Ingin Diajar</label>
+        <select id="regSubject">
+          <option value="statistika">Statistika</option>
+          <option value="kalkulus">Kalkulus</option>
+          <option value="pemrograman">Pemrograman</option>
+          <option value="akuntansi">Akuntansi</option>
+          <option value="fisika">Fisika</option>
+        </select>
+        <div style="font-size:11px; color:var(--g500); margin-top:4px;">Kamu akan diberi tes seleksi 10 soal sesuai mata kuliah ini. Minimal benar 7 untuk lolos.</div>
+      </div>
+
+      <button type="submit" class="btn btn-accent btn-full" id="registerSubmitBtn">Buat Akun</button>
+
+      <div class="auth-helper">Sudah punya akun? <span class="link" onclick="switchTab('login')">Masuk di sini</span></div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: TES SELEKSI TUTOR -->
+<div class="modal-overlay" id="tutorTestModal">
+  <div class="modal-sheet" style="max-height:85vh;">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="testModalTitle">Tes Seleksi Tutor</div>
+    <div style="font-size:12px; color:var(--g500); margin-bottom:16px;" id="testModalSub">Jawab semua soal di bawah ini, lalu klik Submit Jawaban.</div>
+    <div id="testQuestionsWrap"></div>
+    <div class="auth-alert" id="testAlert"></div>
+    <button class="btn btn-primary btn-full" style="margin-top:8px;" onclick="submitTutorTest()">Submit Jawaban</button>
+    <button onclick="closeModal('tutorTestModal')" style="width:100%;margin-top:8px;padding:12px;border-radius:10px;border:1.5px solid var(--g200);background:white;color:var(--g500);font-size:13px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">Batal</button>
+  </div>
+</div>
+
+<!-- MODAL: HASIL TES -->
+<div class="modal-overlay" id="testResultModal">
+  <div class="modal-sheet" style="text-align:center;padding:32px 20px;">
+    <div id="testResultIcon" style="margin-bottom:12px;"></div>
+    <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:20px;margin-bottom:8px;" id="testResultTitle">Hasil Tes</div>
+    <div style="font-size:13px;color:var(--g500);line-height:1.7;margin-bottom:20px;" id="testResultDesc">—</div>
+    <button class="btn btn-primary btn-full" id="testResultBtn" onclick="closeModal('testResultModal')">Tutup</button>
+  </div>
+</div>
+
+<script src="assets/auth.js"></script>
+<script src="assets/app-common.js"></script>
+<script src="assets/tutor-test.js"></script>
+<script>
+  let selectedRole = 'learner';
+
+  function sgTogglePassword(inputId, btn) {
+    const input = document.getElementById(inputId);
+    const eyeOn = btn.querySelector('.pw-eye-on');
+    const eyeOff = btn.querySelector('.pw-eye-off');
+    const isHidden = input.type === 'password';
+
+    input.type = isHidden ? 'text' : 'password';
+    eyeOn.style.display = isHidden ? 'none' : 'block';
+    eyeOff.style.display = isHidden ? 'block' : 'none';
+    btn.setAttribute('aria-label', isHidden ? 'Sembunyikan password' : 'Tampilkan password');
+  }
+
+  function switchTab(tab) {
+    document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+    document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+    document.getElementById('formLogin').classList.toggle('active', tab === 'login');
+    document.getElementById('formRegister').classList.toggle('active', tab === 'register');
+    hideAlert('loginAlert');
+    hideAlert('registerAlert');
+  }
+
+  function pickRole(role) {
+    selectedRole = role;
+    document.getElementById('roleCardLearner').classList.toggle('sel', role === 'learner');
+    document.getElementById('roleCardTutor').classList.toggle('sel', role === 'tutor');
+    document.getElementById('tutorSubjectField').style.display = role === 'tutor' ? 'block' : 'none';
+    document.getElementById('registerSubmitBtn').textContent = role === 'tutor' ? 'Lanjut ke Tes Seleksi' : 'Buat Akun';
+  }
+
+  function showAlert(id, message, type) {
+    const el = document.getElementById(id);
+    el.textContent = message;
+    el.className = 'auth-alert show ' + type;
+  }
+  function hideAlert(id) {
+    const el = document.getElementById(id);
+    el.className = 'auth-alert';
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+
+    const result = sgLogin({ email, password });
+    if (!result.ok) {
+      showAlert('loginAlert', result.message, 'error');
+      return;
+    }
+    showAlert('loginAlert', 'Berhasil masuk! Mengarahkan…', 'success');
+    setTimeout(() => {
+      window.location.href = result.user.role === 'tutor' ? 'tutor.html' : 'learner.html';
+    }, 500);
+  }
+
+  function sgHighlightTestOption(inputEl) {
+    const group = inputEl.closest('div');
+    if (!group) return;
+    group.querySelectorAll('.test-option-label').forEach(lbl => {
+      lbl.style.borderColor = 'var(--g200)';
+      lbl.style.background = 'transparent';
+      lbl.style.color = 'var(--g700)';
+      lbl.style.fontWeight = '400';
+    });
+    const selectedLabel = inputEl.closest('label');
+    selectedLabel.style.borderColor = 'var(--primary)';
+    selectedLabel.style.background = 'var(--primary-light)';
+    selectedLabel.style.color = 'var(--primary)';
+    selectedLabel.style.fontWeight = '600';
+  }
+
+  let pendingRegistration = null;
+
+  function handleRegister(e) {
+    e.preventDefault();
+    const name = document.getElementById('regName').value;
+    const email = document.getElementById('regEmail').value;
+    const password = document.getElementById('regPassword').value;
+    const university = document.getElementById('regUniversity').value;
+    const major = document.getElementById('regMajor').value;
+
+    if (password.length < 6) {
+      showAlert('registerAlert', 'Password minimal 6 karakter.', 'error');
+      return;
+    }
+
+    if (selectedRole === 'tutor') {
+      const subject = document.getElementById('regSubject').value;
+      pendingRegistration = { name, email, password, role: 'tutor', university, major, subject };
+      openTutorTestModal(subject);
+      return;
+    }
+
+    finalizeRegistration({ name, email, password, role: 'learner', university, major });
+  }
+
+  function finalizeRegistration(data) {
+    const result = sgRegister(data);
+    if (!result.ok) {
+      showAlert('registerAlert', result.message, 'error');
+      return;
+    }
+    showAlert('registerAlert', 'Akun berhasil dibuat! Mengarahkan…', 'success');
+    setTimeout(() => {
+      window.location.href = result.user.role === 'tutor' ? 'tutor.html' : 'learner.html';
+    }, 500);
+  }
+
+  /* ---------- Tes Seleksi Tutor ---------- */
+
+  function openTutorTestModal(subjectKey) {
+    sgStartTutorTest(subjectKey);
+    const test = SG_TUTOR_TESTS[subjectKey];
+
+    document.getElementById('testModalTitle').textContent = 'Tes Seleksi Tutor — ' + test.label;
+    document.getElementById('testAlert').className = 'auth-alert';
+
+    const wrap = document.getElementById('testQuestionsWrap');
+    wrap.innerHTML = test.questions.map((q, qi) => `
+      <div style="margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid var(--g100);">
+        <div style="font-size:13px; font-weight:700; color:var(--g900); margin-bottom:8px;">${qi + 1}. ${q.q}</div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          ${q.options.map((opt, oi) => `
+            <label class="test-option-label" style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--g700); cursor:pointer; padding:8px 10px; border-radius:8px; border:1.5px solid var(--g200); transition: all .15s;">
+              <input type="radio" name="test-q-${qi}" value="${oi}" onchange="sgAnswerTutorTest(${qi}, ${oi}); sgHighlightTestOption(this)" style="cursor:pointer;">
+              ${opt}
+            </label>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    openModal('tutorTest');
+  }
+
+  function submitTutorTest() {
+    if (!sgIsTutorTestComplete()) {
+      const el = document.getElementById('testAlert');
+      el.textContent = 'Jawab semua soal terlebih dahulu sebelum submit.';
+      el.className = 'auth-alert show error';
+      return;
+    }
+
+    const result = sgScoreTutorTest();
+    closeModal('tutorTestModal');
+
+    const iconEl = document.getElementById('testResultIcon');
+    const titleEl = document.getElementById('testResultTitle');
+    const descEl = document.getElementById('testResultDesc');
+    const btnEl = document.getElementById('testResultBtn');
+
+    if (result.passed) {
+      iconEl.innerHTML = '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto;display:block;"><circle cx="12" cy="12" r="9"></circle><path d="M9 12l2 2 4-4"></path></svg>';
+      titleEl.textContent = 'Selamat, Kamu Lolos!';
+      descEl.textContent = 'Jawaban benar: ' + result.correct + ' dari ' + result.total + '. Akun Tutor kamu akan segera dibuat.';
+      btnEl.textContent = 'Buat Akun Tutor';
+      btnEl.onclick = function () {
+        closeModal('testResultModal');
+        finalizeRegistration(pendingRegistration);
+      };
+    } else {
+      iconEl.innerHTML = '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto;display:block;"><circle cx="12" cy="12" r="9"></circle><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>';
+      titleEl.textContent = 'Belum Lolos';
+      descEl.textContent = 'Jawaban benar: ' + result.correct + ' dari ' + result.total + '. Minimal 7 benar untuk lolos. Kamu bisa coba lagi.';
+      btnEl.textContent = 'Coba Lagi';
+      btnEl.onclick = function () {
+        closeModal('testResultModal');
+        openTutorTestModal(pendingRegistration.subject);
+      };
+    }
+
+    openModal('testResult');
+  }
+
+  // Seed akun demo & redirect otomatis jika sudah login
+  sgSeedDemoUsers();
+  const existingSession = sgGetSession();
+  if (existingSession) {
+    window.location.href = existingSession.role === 'tutor' ? 'tutor.html' : 'learner.html';
+  }
+</script>
+</body>
+</html>

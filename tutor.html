@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyGroup — Tutor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-fab-screens="1">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo">
+    <img src="assets/images/logo.png" class="logo-img" alt="StudyGroup" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+    <span style="display:none;">Study<em>Group</em></span>
+  </div>
+  <div class="topbar-right">
+    <span class="role-tag tutor"><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg> Tutor</span>
+    <button class="notif-btn"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg><div class="notif-dot"></div></button>
+    <button class="avatar-sm" data-user-initials>--</button>
+    <button class="logout-btn" onclick="sgLogout()">Keluar</button>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="bnav-item active" data-screen="0" onclick="goScreen(0)">
+    <span class="bnav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></span>
+    <span class="bnav-label">Dashboard</span>
+    <div class="bnav-active-bar"></div>
+  </button>
+  <button class="bnav-item" data-screen="1" onclick="goScreen(1)">
+    <span class="bnav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
+    <span class="bnav-label">Study Group</span>
+    <div class="bnav-active-bar"></div>
+  </button>
+  <button class="bnav-item" data-screen="2" onclick="goScreen(2)">
+    <span class="bnav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
+    <span class="bnav-label">Sesi</span>
+    <div class="bnav-active-bar"></div>
+  </button>
+  <button class="bnav-item" data-screen="3" onclick="goScreen(3)">
+    <span class="bnav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
+    <span class="bnav-label">Penghasilan</span>
+    <div class="bnav-active-bar"></div>
+  </button>
+</nav>
+
+<!-- FAB -->
+<button class="create-sg-fab" id="fabBtn" onclick="openModal('createSG')" title="Buat Study Group">＋</button>
+
+<!-- SCREEN 0: DASHBOARD TUTOR -->
+<div class="screen active" id="sc0">
+  <div class="tutor-dash-hero">
+    <div class="tdh-greet">Selamat datang kembali <svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4a2 2 0 0 1 2 2v8a6 6 0 0 1-6 6H9a5 5 0 0 1-5-5V8"></path><path d="M14 11V5a2 2 0 1 0-4 0v9"></path></svg></div>
+    <div class="tdh-name" data-user-name>Tutor</div>
+  </div>
+
+  <div class="tdh-cards">
+    <div class="tdh-card"><div class="tdh-card-lbl">Study Group Aktif</div><div class="tdh-card-val" id="statMyGroups">2</div><div class="tdh-card-sub">Sedang berjalan</div></div>
+    <div class="tdh-card"><div class="tdh-card-lbl">Total Sesi</div><div class="tdh-card-val">52</div><div class="tdh-card-sub">Sepanjang waktu</div></div>
+    <div class="tdh-card"><div class="tdh-card-lbl">Rating</div><div class="tdh-card-val">4.9★</div><div class="tdh-card-sub">38 ulasan</div></div>
+    <div class="tdh-card"><div class="tdh-card-lbl">Penghasilan Bulan Ini</div><div class="tdh-card-val">420K</div><div class="tdh-card-sub">+12% dari bulan lalu</div></div>
+  </div>
+
+  <div class="dash-sec-hdr"><div class="dash-sec-title">Study Group Saya</div><div class="dash-sec-link" onclick="goScreen(1)">Kelola Semua →</div></div>
+  <div class="dash-sec">
+    <div id="tutorDashGroupsWrap">
+      <!-- Diisi otomatis oleh tutor.js -->
+    </div>
+  </div>
+
+  <div class="dash-sec-hdr"><div class="dash-sec-title">Sesi Mendatang</div></div>
+  <div class="dash-sec">
+    <div class="sess-item">
+      <div class="sess-date"><div class="sess-day">SEL</div><div class="sess-num">22</div></div>
+      <div>
+        <div class="sess-subj">Statistika Deskriptif</div>
+        <div class="sess-learner">Bersama Chise Hatori · 13.00 – 14.30</div>
+      </div>
+      <span class="badge badge-primary" style="margin-left:auto;white-space:nowrap;">Mendatang</span>
+    </div>
+    <div class="sess-item">
+      <div class="sess-date"><div class="sess-day">RAB</div><div class="sess-num">25</div></div>
+      <div>
+        <div class="sess-subj">Kalkulus Integral</div>
+        <div class="sess-learner">Bersama Nezuko Kamado · 19.00 – 20.00</div>
+      </div>
+      <span class="badge badge-primary" style="margin-left:auto;white-space:nowrap;">Mendatang</span>
+    </div>
+  </div>
+
+  <div class="dash-sec-hdr"><div class="dash-sec-title">Ketersediaan Menerima Booking</div></div>
+  <div class="dash-sec">
+    <div class="avail-row">
+      <div>
+        <div class="avail-title">Terima booking sesi baru</div>
+        <div class="avail-sub">Matikan kalau kamu sedang tidak bisa menerima sesi baru</div>
+      </div>
+      <button class="toggle-sw" id="availabilityToggle" onclick="toggleAvailability(this)"></button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 1: KELOLA STUDY GROUP -->
+<div class="screen" id="sc1">
+  <div class="sg-search-bar">
+    <div style="display:flex; align-items:center; justify-content:space-between;">
+      <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:15px;">Study Group Saya</div>
+      <button class="btn btn-accent btn-sm" onclick="openModal('createSG')">+ Buat Baru</button>
+    </div>
+  </div>
+
+  <div id="tutorGroupListWrap" style="padding: 16px 20px 80px;">
+    <!-- Diisi otomatis oleh tutor.js -->
+  </div>
+</div>
+
+<!-- SCREEN 2: SESI -->
+<div class="screen" id="sc2">
+  <div class="sg-search-bar">
+    <div class="chip-row">
+      <div class="chip active">Semua</div>
+      <div class="chip">Mendatang</div>
+      <div class="chip">Selesai</div>
+      <div class="chip">Dibatalkan</div>
+    </div>
+  </div>
+
+  <div style="padding: 16px 20px 80px;">
+    <div class="sess-item">
+      <div class="sess-date"><div class="sess-day">SEL</div><div class="sess-num">22</div></div>
+      <div>
+        <div class="sess-subj">Statistika Deskriptif</div>
+        <div class="sess-learner">Bersama Chise Hatori · 13.00 – 14.30</div>
+      </div>
+      <span class="badge badge-primary" style="margin-left:auto;white-space:nowrap;">Mendatang</span>
+    </div>
+    <div class="sess-item">
+      <div class="sess-date"><div class="sess-day">RAB</div><div class="sess-num">25</div></div>
+      <div>
+        <div class="sess-subj">Kalkulus Integral</div>
+        <div class="sess-learner">Bersama Nezuko Kamado · 19.00 – 20.00</div>
+      </div>
+      <span class="badge badge-primary" style="margin-left:auto;white-space:nowrap;">Mendatang</span>
+    </div>
+    <div class="sess-item">
+      <div class="sess-date" style="background:var(--success-light);"><div class="sess-day" style="color:var(--success);">SEN</div><div class="sess-num" style="color:var(--success);">14</div></div>
+      <div>
+        <div class="sess-subj">Statistika Deskriptif</div>
+        <div class="sess-learner">Bersama Tanjiro Kamado · 14.00 – 15.00</div>
+      </div>
+      <span class="badge badge-success" style="margin-left:auto;">Selesai</span>
+    </div>
+    <div class="sess-item">
+      <div class="sess-date" style="background:var(--success-light);"><div class="sess-day" style="color:var(--success);">RAB</div><div class="sess-num" style="color:var(--success);">9</div></div>
+      <div>
+        <div class="sess-subj">Kalkulus Integral</div>
+        <div class="sess-learner">Bersama Monkey D. Luffy · 19.00 – 20.30</div>
+      </div>
+      <span class="badge badge-success" style="margin-left:auto;">Selesai</span>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 3: PENGHASILAN -->
+<div class="screen" id="sc3">
+  <div style="padding: 20px;">
+    <div class="card" style="margin-bottom: 16px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 14px;">
+        <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:14px;">Tren Penghasilan 6 Bulan Terakhir</div>
+      </div>
+      <svg id="incomeChart" viewBox="0 0 320 200" style="width:80%; height:auto; overflow:visible;"></svg>
+      <div style="display:flex; gap:16px; justify-content:center; margin-top:10px;">
+        <div style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--g500);">
+          <span style="width:10px; height:10px; border-radius:3px; background:var(--accent); display:inline-block;"></span> Penghasilan Kotor
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--g500);">
+          <span style="width:10px; height:10px; border-radius:50%; background:var(--tutor); display:inline-block;"></span> Penghasilan Bersih
+        </div>
+      </div>
+    </div>
+
+    <div class="ldh-cards" style="margin-top:0;">
+      <div class="ldh-card"><div class="ldh-card-lbl">Total Penghasilan</div><div class="ldh-card-val">2.1Jt</div><div class="ldh-card-sub">Sepanjang waktu</div></div>
+      <div class="ldh-card"><div class="ldh-card-lbl">Bulan Ini</div><div class="ldh-card-val">420K</div><div class="ldh-card-sub">+12% dari bulan lalu</div></div>
+      <div class="ldh-card"><div class="ldh-card-lbl">Saldo Tertahan (Escrow)</div><div class="ldh-card-val">57.7K</div><div class="ldh-card-sub">1 sesi mendatang</div></div>
+      <div class="ldh-card"><div class="ldh-card-lbl">Siap Dicairkan</div><div class="ldh-card-val">0</div><div class="ldh-card-sub">Tidak ada saat ini</div></div>
+    </div>
+
+    <div class="dash-sec-hdr" style="padding:0; margin-top:8px;"><div class="dash-sec-title">Riwayat Pencairan</div></div>
+    <div class="dash-sec" style="padding:0;">
+      <div class="sess-item">
+        <div class="sess-date" style="background:var(--success-light);"><div class="sess-day" style="color:var(--success);">JUN</div><div class="sess-num" style="color:var(--success);">14</div></div>
+        <div>
+          <div class="sess-subj">Pencairan Otomatis</div>
+          <div class="sess-learner">3 sesi · Statistika &amp; Kalkulus</div>
+        </div>
+        <span class="badge badge-success" style="margin-left:auto;">+Rp105.000</span>
+      </div>
+      <div class="sess-item">
+        <div class="sess-date" style="background:var(--success-light);"><div class="sess-day" style="color:var(--success);">MEI</div><div class="sess-num" style="color:var(--success);">30</div></div>
+        <div>
+          <div class="sess-subj">Pencairan Otomatis</div>
+          <div class="sess-learner">4 sesi · Statistika</div>
+        </div>
+        <span class="badge badge-success" style="margin-left:auto;">+Rp140.000</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: BUAT STUDY GROUP -->
+<div class="modal-overlay" id="createSGModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Buat Study Group Baru</div>
+
+    <div class="form-field">
+      <label>Nama Study Group</label>
+      <input type="text" id="sgNameInput" placeholder="Misal: Statistika Deskriptif Lanjutan">
+    </div>
+    <div class="form-field">
+      <label>Mata Kuliah</label>
+      <input type="text" id="sgCourseInput" placeholder="Misal: Statistika">
+    </div>
+    <div class="form-field">
+      <label>Semester</label>
+      <select id="sgSemesterInput">
+        <option value="Semester 1-2">Semester 1-2</option>
+        <option value="Semester 3-4">Semester 3-4</option>
+        <option value="Semester 5-6">Semester 5-6</option>
+        <option value="Semester 7-8">Semester 7-8</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label>Deskripsi</label>
+      <textarea id="sgDescInput" placeholder="Ceritakan singkat tentang study group ini…"></textarea>
+    </div>
+    <div class="form-field">
+      <label>Hari</label>
+      <select id="sgDayInput">
+        <option value="Senin & Rabu">Senin &amp; Rabu</option>
+        <option value="Selasa & Kamis">Selasa &amp; Kamis</option>
+        <option value="Jumat & Sabtu">Jumat &amp; Sabtu</option>
+        <option value="Minggu">Minggu</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label>Jam</label>
+      <input type="text" id="sgTimeInput" placeholder="Misal: 19.00 WIB" value="19.00 WIB">
+    </div>
+    <div class="form-field">
+      <label>Maksimal Anggota</label>
+      <input type="number" id="sgMaxInput" placeholder="15" value="15" min="2" max="50">
+    </div>
+
+    <button class="btn btn-primary btn-full" onclick="submitCreateSG()">Buat Study Group</button>
+    <button onclick="closeModal('createSGModal')" style="width:100%;margin-top:8px;padding:12px;border-radius:10px;border:1.5px solid var(--g200);background:white;color:var(--g500);font-size:13px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">Batal</button>
+  </div>
+</div>
+
+<!-- MODAL: KELOLA STUDY GROUP -->
+<div class="modal-overlay" id="manageGroupModal">
+  <div class="modal-sheet" style="max-height:85vh;">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="manageGroupTitle">Kelola Study Group</div>
+    <div style="font-size:12px; color:var(--g500); margin-bottom:16px;" id="manageGroupSub">—</div>
+
+    <div style="font-size:12px; font-weight:700; color:var(--g700); margin-bottom:8px;">Daftar Anggota</div>
+    <div id="manageGroupMembersWrap">
+      <!-- Diisi otomatis oleh tutor.js -->
+    </div>
+
+    <button onclick="closeModal('manageGroupModal')" style="width:100%;margin-top:16px;padding:12px;border-radius:10px;border:1.5px solid var(--g200);background:white;color:var(--g500);font-size:13px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">Tutup</button>
+  </div>
+</div>
+
+<script src="assets/auth.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app-common.js"></script>
+<script src="assets/tutor.js"></script>
+</body>
+</html>
